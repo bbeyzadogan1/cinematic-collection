@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-black">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Movies</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body class="min-h-full bg-transparent text-[#111111]">
+    <div class="min-h-screen">
+      <header class="border-b border-[#502176]/40 bg-white/80 text-[#111111] backdrop-blur rounded-2xl">
+        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+          <div>
+            <p class="text-sm uppercase tracking-[0.4em] text-[#502176]">My Movies</p>
+            <h1 class="text-2xl font-semibold sm:text-3xl">Your cinematic collection</h1>
+          </div>
+          <button id="addMovieBtn" class="rounded-full bg-[#502176] px-4 py-2 font-medium text-white transition hover:bg-[#3f175e]">
+            + Add Movie
+          </button>
+        </div>
+      </header>
+
+      <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+        <section class="mb-6 grid gap-4 md:grid-cols-2 xl:grid-cols-6">
+          <div class="rounded-2xl border border-[#CBAAF1] bg-white/70 p-4 shadow-lg shadow-[#CBAAF1]/20">
+            <p class="text-sm text-[#4b3b5f]">Total movies</p>
+            <p id="totalMoviesStat" class="mt-2 text-3xl font-semibold">0</p>
+          </div>
+          <div class="rounded-2xl border border-[#CBAAF1] bg-white/70 p-4 shadow-lg shadow-[#CBAAF1]/20">
+            <p class="text-sm text-[#4b3b5f]">Completed</p>
+            <p id="completedStat" class="mt-2 text-3xl font-semibold text-green-400">0</p>
+          </div>
+          <div class="rounded-2xl border border-[#CBAAF1] bg-white/70 p-4 shadow-lg shadow-[#CBAAF1]/20">
+            <p class="text-sm text-[#4b3b5f]">Watching</p>
+            <p id="watchingStat" class="mt-2 text-3xl font-semibold text-blue-400">0</p>
+          </div>
+          <div class="rounded-2xl border border-[#CBAAF1] bg-white/70 p-4 shadow-lg shadow-[#CBAAF1]/20">
+            <p class="text-sm text-[#4b3b5f]">Plan to Watch</p>
+            <p id="planStat" class="mt-2 text-3xl font-semibold text-yellow-400">0</p>
+          </div>
+          <div class="rounded-2xl border border-[#CBAAF1] bg-white/70 p-4 shadow-lg shadow-[#CBAAF1]/20">
+            <p class="text-sm text-[#4b3b5f]">Favorites</p>
+            <p id="favoritesStat" class="mt-2 text-3xl font-semibold text-pink-400">0</p>
+          </div>
+          <div class="rounded-2xl border border-[#CBAAF1] bg-white/70 p-4 shadow-lg shadow-[#CBAAF1]/20">
+            <p class="text-sm text-[#4b3b5f]">Average rating</p>
+            <p id="averageRatingStat" class="mt-2 text-3xl font-semibold text-red-400">0.0</p>
+          </div>
+        </section>
+
+        <section class="mb-6 rounded-2xl border border-[#CBAAF1] bg-white/80 p-4 shadow-lg shadow-[#CBAAF1]/20">
+          <div class="grid gap-4 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr_auto]">
+            <label class="block">
+              <span class="mb-2 block text-sm text-[#4b3b5f]">Search title</span>
+              <input id="searchInput" type="text" placeholder="Search movie title" class="w-full rounded-xl border border-[#502176]/20 bg-white/90 px-4 py-3 text-[#111111] outline-none ring-0 transition focus:border-[#502176]" />
+            </label>
+            <label class="block">
+              <span class="mb-2 block text-sm text-[#4b3b5f]">Genre</span>
+              <select id="genreFilter" class="w-full rounded-xl border border-[#502176]/20 bg-white/90 px-4 py-3 text-[#111111] outline-none transition focus:border-[#502176]">
+                <option value="All">All genres</option>
+              </select>
+            </label>
+            <label class="block">
+              <span class="mb-2 block text-sm text-[#4b3b5f]">Min rating</span>
+              <select id="ratingFilter" class="w-full rounded-xl border border-[#502176]/20 bg-white/90 px-4 py-3 text-[#111111] outline-none transition focus:border-[#502176]">
+                <option value="0">Any</option>
+                <option value="7">7+</option>
+                <option value="8">8+</option>
+                <option value="9">9+</option>
+              </select>
+            </label>
+            <label class="block">
+              <span class="mb-2 block text-sm text-[#4b3b5f]">Status</span>
+              <select id="statusFilter" class="w-full rounded-xl border border-[#502176]/20 bg-white/90 px-4 py-3 text-[#111111] outline-none transition focus:border-[#502176]">
+                <option value="All">All statuses</option>
+                <option value="Completed">Completed</option>
+                <option value="Watching">Watching</option>
+                <option value="Plan to Watch">Plan to Watch</option>
+              </select>
+            </label>
+            <label class="flex items-center gap-2 rounded-xl border border-[#502176]/20 bg-white/90 px-4 py-3">
+              <input id="favoriteFilter" type="checkbox" class="h-4 w-4 rounded border-[#502176]/20 bg-transparent text-[#502176]" />
+              <span class="text-sm text-[#4b3b5f]">Favorites only</span>
+            </label>
+            <label class="block">
+              <span class="mb-2 block text-sm text-[#4b3b5f]">Sort by</span>
+              <select id="sortFilter" class="w-full rounded-xl border border-[#502176]/20 bg-white/90 px-4 py-3 text-[#111111] outline-none transition focus:border-[#502176]">
+                <option value="recentlyAdded">Recently added</option>
+                <option value="titleAsc">Title A-Z</option>
+                <option value="titleDesc">Title Z-A</option>
+                <option value="ratingDesc">Rating</option>
+                <option value="yearDesc">Release year</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section id="moviesGrid" class="grid gap-6 sm:grid-cols-2 xl:grid-cols-3"></section>
+      </main>
+    </div>
+
+    <div id="modalOverlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 px-4 py-8 backdrop-blur-sm">
+      <div class="w-full max-w-3xl rounded-3xl border border-[#CBAAF1] bg-white/90 p-6 shadow-2xl shadow-[#CBAAF1]/20">
+        <div class="mb-4 flex items-center justify-between">
+          <div>
+            <p class="text-sm uppercase tracking-[0.3em] text-[#CBAAF1]">Movie editor</p>
+            <h2 id="modalTitle" class="text-2xl font-semibold">Add movie</h2>
+          </div>
+          <button id="closeModalBtn" class="rounded-full border border-[#CBAAF1] px-3 py-1 text-sm text-[#4b3b5f] transition hover:border-[#502176] hover:text-[#111111]">Close</button>
+        </div>
+        <div id="formMessage" class="mb-4 hidden rounded-xl border border-[#CBAAF1]/40 bg-[#CBAAF1]/10 px-4 py-3 text-sm text-[#E8D9FF]"></div>
+        <form id="movieForm" class="grid gap-4 md:grid-cols-2">
+          <input type="hidden" id="movieId" />
+          <label class="block md:col-span-2">
+            <span class="mb-1 block text-sm text-[#4b3b5f]">Poster URL</span>
+            <input id="posterUrl" type="url" placeholder="https://..." class="w-full rounded-xl border border-[#502176]/20 bg-white/90 px-4 py-3 text-[#111111] outline-none transition focus:border-[#502176]" />
+          </label>
+          <label class="block">
+            <span class="mb-1 block text-sm text-[#4b3b5f]">Title</span>
+            <input id="title" type="text" placeholder="Movie title" class="w-full rounded-xl border border-[#502176]/20 bg-white/90 px-4 py-3 text-[#111111] outline-none transition focus:border-[#502176]" />
+          </label>
+          <label class="block">
+            <span class="mb-1 block text-sm text-[#4b3b5f]">Release year</span>
+            <input id="releaseYear" type="number" min="1900" max="2100" placeholder="2024" class="w-full rounded-xl border border-[#502176]/20 bg-white/90 px-4 py-3 text-[#111111] outline-none transition focus:border-[#502176]" />
+          </label>
+          <label class="block">
+            <span class="mb-1 block text-sm text-[#4b3b5f]">Genre</span>
+            <input id="genre" type="text" placeholder="Sci-Fi" class="w-full rounded-xl border border-[#502176]/20 bg-white/90 px-4 py-3 text-[#111111] outline-none transition focus:border-[#502176]" />
+          </label>
+          <label class="block">
+            <span class="mb-1 block text-sm text-[#4b3b5f]">Director</span>
+            <input id="director" type="text" placeholder="Director name" class="w-full rounded-xl border border-[#502176]/20 bg-white/90 px-4 py-3 text-[#111111] outline-none transition focus:border-[#502176]" />
+          </label>
+          <label class="block">
+            <span class="mb-1 block text-sm text-[#4b3b5f]">Duration</span>
+            <input id="duration" type="text" placeholder="2h 10m" class="w-full rounded-xl border border-[#502176]/20 bg-white/90 px-4 py-3 text-[#111111] outline-none transition focus:border-[#502176]" />
+          </label>
+          <label class="block">
+            <span class="mb-1 block text-sm text-[#4b3b5f]">Rating</span>
+            <input id="rating" type="number" min="0" max="10" step="0.1" placeholder="8.7" class="w-full rounded-xl border border-[#502176]/20 bg-white/90 px-4 py-3 text-[#111111] outline-none transition focus:border-[#502176]" />
+          </label>
+          <label class="block">
+            <span class="mb-1 block text-sm text-[#4b3b5f]">Watch status</span>
+            <select id="watchStatus" class="w-full rounded-xl border border-[#502176]/20 bg-white/90 px-4 py-3 text-[#111111] outline-none transition focus:border-[#502176]">
+              <option value="Watching">Watching</option>
+              <option value="Completed">Completed</option>
+              <option value="Plan to Watch">Plan to Watch</option>
+            </select>
+          </label>
+          <label class="block md:col-span-2">
+            <span class="mb-1 block text-sm text-[#4b3b5f]">Description</span>
+            <textarea id="description" rows="4" placeholder="What makes this movie special?" class="w-full rounded-xl border border-[#502176]/20 bg-white/90 px-4 py-3 text-[#111111] outline-none transition focus:border-[#502176]"></textarea>
+          </label>
+          <div class="flex items-center gap-2 md:col-span-2">
+            <input id="favorite" type="checkbox" class="h-4 w-4 rounded border-[#502176]/20 bg-transparent text-[#502176]" />
+            <label for="favorite" class="text-sm text-[#4b3b5f]">Mark as favorite</label>
+          </div>
+          <div class="md:col-span-2 flex justify-end gap-3">
+            <button type="button" id="cancelBtn" class="rounded-full border border-[#CBAAF1] px-4 py-2 text-sm text-[#4b3b5f] transition hover:border-[#502176] hover:text-[#111111]">Cancel</button>
+            <button type="submit" class="rounded-full bg-[#502176] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#3f175e]">Save movie</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="toastContainer" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-3"></div>
+
+    <script type="module" src="/script.js"></script>
+  </body>
+</html>

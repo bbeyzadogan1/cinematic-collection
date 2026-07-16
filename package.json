@@ -1,0 +1,12 @@
+{
+  "name": "my-movies-app",
+  "version": "1.0.0",
+  "description": "Modern movie library web app with local storage",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.0"
+  }
+}

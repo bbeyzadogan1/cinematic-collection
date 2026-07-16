@@ -37,5 +37,5 @@ Projeyi yerel bilgisayarınızda çalıştırmak için aşağıdaki adımları t
 
 ### 1. Repoyu Klonlayın
 ```bash
-git clone [https://github.com/kullanici_adiniz/cinematic.git](https://github.com/kullanici_adiniz/cinematic.git)
+git clone [https://github.com/bbeyzadogan1/cinematic.git]
 cd cinematic

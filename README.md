@@ -29,13 +29,3 @@ Cinematic, izlediğiniz veya izlemeyi planladığınız filmleri kolayca organiz
 * **Backend / Server:** Node.js
 * **Veri Yönetimi:** Local Storage
 
----
-
-## ⚙️ Kurulum ve Çalıştırma
-
-Projeyi yerel bilgisayarınızda çalıştırmak için aşağıdaki adımları takip edebilirsiniz:
-
-### 1. Repoyu Klonlayın
-```bash
-git clone [https://github.com/bbeyzadogan1/cinematic.git]
-cd cinematic
